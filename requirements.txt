@@ -1,0 +1,7 @@
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+httpx[socks]==0.28.1
+# Keep the solver at the version required by this yt-dlp release.
+yt-dlp==2026.8.19
+yt-dlp-ejs==0.8.0
+playwright==1.62.0

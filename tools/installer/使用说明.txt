@@ -1,0 +1,27 @@
+﻿RuiC VideoGrab 1.8.20   ·   Windows 64 位
+
+开始使用
+在“新建下载”粘贴博主主页、合集或作品链接，解析后勾选作品，再开始下载。
+在“下载”中查看进度或暂停任务。“已下载”默认按归档月份排列，也可切换为按博主查看。
+点击封面播放视频或打开图集。点“选择”可批量移除，移除后可在提示条中撤销。
+“直播录制”用于添加直播间和管理录制任务。请仅处理有权下载或录制的内容。
+
+保存位置
+在“设置”中查看下载位置，或从博主菜单打开作品目录。
+软件默认将视频保存在安装目录的 downloads 文件夹，任务与登录配置保存在 data 文件夹。
+选择安装目录时，请给视频和临时文件留出足够空间。新安装不会自动导入其他目录中的便携版记录。
+
+更新和卸载
+更新前先退出安装版，选择原安装目录即可保留记录。请勿覆盖另一个便携版。
+可以从 Windows 的“已安装的应用”中卸载。已下载作品、任务、登录配置和日志仍会保留。
+如需将软件交给他人，请只分享安装包。请勿分享使用后的安装目录。
+
+运行环境
+内置 Python、FFmpeg、Chromium、Node.js 和直播组件。窗口使用 Microsoft Edge WebView2。
+如果电脑尚未安装 WebView2，请保持网络连接。安装向导会调用微软的引导程序。
+https://developer.microsoft.com/microsoft-edge/webview2/
+
+界面字体   HarmonyOS Sans
+字体原件与许可保存在 _internal\frontend\fonts\HarmonyOS_Sans_SC。
+直播组件声明见 _internal\live-licenses，图标声明见 _internal\frontend\LUCIDE-LICENSE.txt。
+原项目 https://github.com/HRuiCcc/RuiC-VideoGrab

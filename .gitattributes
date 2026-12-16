@@ -1,0 +1,5 @@
+# Preserve release bytes, including mixed file formats and signed-off font assets.
+* -text
+*.ico binary
+*.ttf binary
+frontend/fonts/HarmonyOS_Sans_SC/LICENSE.txt binary

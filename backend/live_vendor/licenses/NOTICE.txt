@@ -1,0 +1,11 @@
+RuiC VideoGrab | Live recording components
+StreamGet by Hmily, MIT. https://github.com/ihmily/streamget
+016a8d6fbef4f5f14c0ec986dc3528c5a22235ab
+Selected adapters only. Removed unused JS/legacy functions and embedded cookies.
+Omitted sample session and fingerprint parameters from stream adapters.
+Use TLS verification and HTTP/1.1, and avoid diagnostic output with request data.
+StreamCap by ihmily, Apache-2.0. https://github.com/ihmily/StreamCap
+e1e8dbf1657df58f363e6de7a9ce739c340dba55
+Adapted TS command builder, quality selection and source handling.
+Removed filesystem input and infinite reconnect options. Process control, monitoring,
+archive commits and UI are implemented by RuiC VideoGrab. See accompanying licenses.

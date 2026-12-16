@@ -1,0 +1,161 @@
+/* 共用下载页的分段、搜索、下拉菜单、玻璃材质和动效。 */
+.live-page [hidden] { display:none!important }
+.live-page { --tool-end:48px }
+.content-layer:has(.live-page:not([hidden])) .options-anchor { display:none }
+.content-layer:has(.live-page:not(.live-welcome,[hidden])) { background:var(--layer-alt) }
+#navLiveCount:not([hidden]) { display:inline-flex; gap:4px; align-items:center; white-space:nowrap; font-variant-numeric:tabular-nums }
+#sidebar #navLiveCount.recording { color:var(--danger-text) }
+:root[data-theme=dark] #sidebar #navLiveCount.recording { color:color-mix(in srgb,var(--danger-text) 54%,var(--text)) }
+#navLiveCount.recording::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor }
+.live-page {
+  container:live-pane / inline-size; display:flex; flex-direction:column; padding:0 var(--inset);
+  scrollbar-width:thin; overscroll-behavior:contain;
+}
+.live-page:not(.live-welcome) { overflow:hidden }
+.live-body {
+  display:flex; flex-direction:column; flex:1; min-height:0;
+  overflow:auto; margin-inline:calc(-1 * var(--inset)); padding-inline:var(--inset);
+  scrollbar-width:thin; overscroll-behavior:contain;
+}
+.live-body > :not(#liveResults) { flex:none }
+.live-heading .welcome-icon,.live-terms { display:none }
+.live-heading .library-title { flex:1 }
+#liveAddToggle { gap:5px; min-width:112px; font-size:13px; padding-inline:13px }
+#liveAddToggle .glyph { width:15px; height:15px }
+#liveNotice { margin:12px 0 0; color:var(--danger-text); font-size:13px }
+#liveForm { margin-inline:auto; width:min(100%,620px) }
+.live-compose { padding:8px 4px 10px }
+.live-welcome { padding-block:0; text-align:center }
+.live-welcome .live-heading { display:block; margin-top:max(var(--head-height),calc(50dvh - 152px)); min-height:0; padding:0 }
+.live-welcome .live-body { display:contents }
+.live-welcome .welcome-icon { display:grid }
+.live-welcome .live-heading #liveTitle { font-size:28px; line-height:34px; letter-spacing:-.015em }
+.live-welcome #liveSummary:empty { display:none }
+.live-welcome #liveForm { width:min(100%,560px) }
+.live-welcome .live-compose { padding:24px 0 0 }
+.live-welcome .live-terms { display:block; margin:auto 0 0; padding:24px 0 20px; font-size:12px; color:var(--text-2) }
+.live-field {
+  display:flex; align-items:center; min-width:0; padding:8px 8px 8px 18px; min-height:52px;
+  background:var(--layer); border-radius:26px; cursor:text;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.06);
+  transition:box-shadow 200ms ease-out;
+}
+.live-field:is(:focus-within,.dragging) {
+  box-shadow:0 0 0 .5px rgba(0,113,227,.45),0 0 0 3.5px rgba(0,113,227,.2),0 10px 28px rgba(0,0,0,.06);
+}
+.live-field:has([aria-invalid=true]) { outline:1px solid var(--danger-text) }
+.live-field .link-symbol { width:18px; height:18px; flex:none; margin-right:10px; color:var(--text-2) }
+#appShell #liveLinks {
+  flex:1; resize:none; min-width:0; min-height:1lh; max-height:5lh; field-sizing:content; border:0;
+  padding:0; outline:0; font:inherit; font-size:15px; line-height:1.45; color:var(--text);
+  caret-color:var(--accent-mark); background:transparent; overflow-wrap:anywhere; scrollbar-width:thin;
+}
+#liveLinks::placeholder { color:var(--text-2); opacity:1 }
+.clear-link { display:grid; place-items:center; flex:none; width:24px; height:24px; padding:0; margin-left:6px; border:0; border-radius:50%; color:var(--text-2); background:var(--fill) }
+.clear-link .glyph { width:13px; height:13px; stroke-width:2.4 }
+.clear-link:hover { background:var(--fill-hover) }
+#liveSubmit {
+  display:inline-flex; align-items:center; justify-content:center; flex:none; width:auto; height:36px;
+  margin-left:10px; padding:0 12px 0 16px; gap:4px; border:0; border-radius:18px;
+  font-size:14px; font-weight:400; white-space:nowrap; color:var(--on-accent-mark); background:var(--accent-mark);
+}
+#liveSubmit:disabled { background:var(--fill); color:var(--text); opacity:1; cursor:default }
+#liveSubmit .glyph { width:14px; height:14px; stroke-width:2.4 }
+.live-options,.live-range,.live-controls,.live-row,.live-copy p,.live-copy h2 { display:flex; align-items:center }
+.live-options { justify-content:center; gap:8px; flex-wrap:wrap; margin-top:14px }
+.live-picker { cursor:pointer; position:relative; gap:0; font-size:13px; font-weight:400; transition:background-color 200ms ease-out }
+.live-picker:is(:hover,:has(select:open)) { background:var(--fill-hover); transition-duration:80ms }
+.live-picker select { cursor:pointer; font:inherit; color:inherit; padding:0 31px 0 12px; field-sizing:content }
+.live-picker>.glyph:first-child { left:12px; right:auto; width:15px; height:15px; color:var(--text-2) }
+.live-picker>.glyph:first-child+select { padding-left:34px }
+.live-range { gap:6px; font-size:13px; font-variant-numeric:tabular-nums; justify-content:center; color:var(--text-2) }
+.live-range input { font:inherit; color:var(--text); margin:0; border:0; padding:4px 9px; min-height:32px; border-radius:16px; background:var(--fill); cursor:pointer }
+.live-range input[aria-invalid=true] { outline:1px solid var(--danger-text) }
+#liveMessage { font-size:12px; line-height:1.6; margin:10px auto 0; text-align:center; color:var(--text-2); overflow-wrap:anywhere }
+#liveMessage:empty { display:none }
+#liveMessage.danger { color:var(--danger-text) }
+#liveMessage .glyph { width:14px; height:14px; margin-right:5px; vertical-align:-2px; color:inherit }
+.live-filters { justify-content:space-between; margin-block:6px 0 }
+#liveTabs { --seg-count:4; width:min(388px,100%); flex:none }
+#liveTabs button > span { font-variant-numeric:tabular-nums }
+.live-filters .search-field { margin-left:auto }
+#liveResults {
+  flex:1; min-height:140px; margin:0 -22px; padding:18px 22px 24px;
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:transparent transparent;
+}
+#liveResults:is(:hover,:focus-within) { scrollbar-color:var(--fill-hover) transparent }
+#appShell #liveResults:focus-visible { outline-offset:-3px; border-radius:14px }
+#liveList { display:grid; grid-template-columns:minmax(0,1fr); gap:10px }
+.live-row {
+  --archive-ink:137,148,166; --live-color:var(--text-2);
+  position:relative; isolation:isolate; min-width:0; min-height:68px; gap:12px; padding:10px 12px;
+  border-radius:22px; corner-shape:squircle; content-visibility:auto; contain-intrinsic-block-size:auto 48px;
+  overflow-clip-margin:22px;
+}
+.live-row:is([data-state=checking],[data-state=scheduled],[data-state=waiting]) { --archive-ink:78,151,226; --live-color:var(--accent-text) }
+.live-row[data-state=recording] { --archive-ink:235,108,119; --live-color:var(--danger-text) }
+.live-row:is([data-state=stopping],[data-state=saving]) { --archive-ink:119,120,213; --live-color:var(--accent-text) }
+.live-row[data-state=error] { --archive-ink:231,151,84; --live-color:var(--danger-text) }
+.live-row[data-state=completed] { --archive-ink:76,177,142; --live-color:var(--success) }
+.live-row[data-state=saved] { --archive-ink:96,153,196; --live-color:var(--accent-text) }
+.live-icon {
+  display:grid; place-items:center; width:42px; height:42px; flex:none; border-radius:50%; color:var(--live-color);
+  background:var(--archive-button); box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 3px 8px -3px rgba(var(--archive-ink),.55),inset 0 1px 0 var(--archive-button-glint);
+}
+.live-icon .glyph { width:21px; height:21px }
+.live-copy { flex:1; min-width:0; text-align:left }
+.live-copy h2,.live-copy p { margin:0; gap:7px; min-width:0 }
+.live-copy h2 { font-size:14px; font-weight:600; line-height:20px }
+.live-copy h2 span,.live-info,.live-note { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.live-copy p { font-size:12px; line-height:18px; color:var(--archive-secondary); font-variant-numeric:tabular-nums }
+.live-copy h2 small { flex:none; font-size:12px; font-weight:400; color:var(--archive-secondary) }
+.live-status { color:color-mix(in srgb,var(--live-color) 82%,var(--text)); flex:none; display:inline-flex; gap:5px; align-items:center }
+:root[data-theme=dark] .live-row { --live-label:color-mix(in srgb,var(--live-color) 57%,var(--text)) }
+:root[data-theme=dark] .live-row :is(.live-status,.live-icon) { color:var(--live-label) }
+.live-row[data-state=saved] .live-status { display:block; flex:0 1 auto; max-width:55%; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.live-row[data-state=recording] .live-status::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor }
+.live-info:empty,.live-note:empty { display:none }
+.live-info:not(:empty)::before { content:"·"; margin-right:7px }
+.live-copy .live-note { display:block; font-size:12px; white-space:normal; overflow-wrap:anywhere }
+.live-controls { flex:none; gap:8px }
+#appShell .live-controls .live-picker { min-height:28px; color:var(--archive-secondary); background:transparent }
+.live-controls .live-picker select { min-height:28px; padding:0 26px 0 9px }
+.live-controls .live-picker>.glyph { right:8px }
+#appShell .live-controls .live-picker:hover { background:var(--fill) }
+#appShell .live-page .archive-glass-button.primary { color:var(--accent-text) }
+#appShell .live-page .archive-glass-button.red { color:var(--danger-text) }
+:root[data-theme=dark] #appShell .live-page .archive-glass-button.primary { color:color-mix(in srgb,var(--accent-text) 55%,var(--text)) }
+:root[data-theme=dark] #appShell .live-page .archive-glass-button.red { color:color-mix(in srgb,var(--danger-text) 40%,var(--text)) }
+:root[data-theme=dark] .live-page #liveMessage.danger { color:color-mix(in srgb,var(--danger-text) 65%,var(--text)) }
+#appShell .live-page .archive-glass-button.queue-round { width:28px; padding:0 }
+#appShell .live-page .archive-glass-button:is(:hover,:focus-visible,[aria-expanded=true]) {
+  background:linear-gradient(var(--fill),var(--fill)),var(--archive-button)
+}
+.live-action .glyph { width:14px; height:14px; flex:none }
+.live-controls[aria-busy=true] { opacity:.55; cursor:progress }
+.live-controls[aria-busy=true] > * { pointer-events:none }
+.live-action.red .glyph { width:11px; height:11px; fill:currentColor; stroke-width:2.5 }
+#liveEmpty { padding-block:clamp(20px,8vh,80px) }
+@container live-pane (max-width:620px) {
+  .live-filters { flex-wrap:wrap }
+  .live-filters .search-field { flex:1; min-width:150px }
+  #liveTabs { flex:1 0 min(100%,340px) }
+  .live-page .live-controls { gap:6px }
+}
+@container live-pane (max-width:515px) {
+  .live-row { flex-wrap:wrap; gap:8px }
+  .live-copy { flex-basis:calc(100% - 52px) }
+  .live-controls { flex-basis:100%; justify-content:flex-end }
+  #liveTimes { flex-basis:100% }
+  .live-field { padding-left:12px }
+  #liveSubmit { padding-inline:12px; margin-left:6px }
+  .live-field .link-symbol { display:none }
+}
+@media (forced-colors:active) {
+  .live-field,.live-icon,.live-range input,#liveTabs,.live-picker { border:1px solid ButtonText }
+  .live-field:focus-within,#liveTabs [aria-selected=true] { outline:2px solid Highlight }
+}
+@media (prefers-reduced-transparency:reduce) {
+  .live-page .live-row { background:var(--layer); box-shadow:0 0 0 1px var(--avatar-line) }
+  .live-row::after { display:none }
+}
